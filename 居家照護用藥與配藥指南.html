@@ -1,0 +1,1775 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>居家照護用藥與配藥指南</title>
+  <style>
+    /* ==================== 基礎設計變數與重置 ==================== */
+    :root {
+      --bg-page: #f3f6f9;
+      --bg-card: #ffffff;
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-soft: #e6f4f1;
+      --text-main: #1e293b;
+      --text-sub: #475569;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --danger-bg: #fef2f2;
+      --danger-border: #fecaca;
+      --danger-text: #b91c1c;
+      --warn-bg: #fffbeb;
+      --warn-border: #fde68a;
+      --warn-text: #92400e;
+      --info-bg: #eff6ff;
+      --info-border: #bfdbfe;
+      --info-text: #1d4ed8;
+      --purple-bg: #f5f3ff;
+      --purple-border: #c4b5fd;
+      --purple-text: #6d28d9;
+      --purple-dark: #5b21b6;
+      --green-bg: #f0fdf4;
+      --green-border: #bbf7d0;
+      --green-text: #166534;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.55;
+      font-size: 15px;
+      padding-bottom: 84px;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    /* ==================== 頁面容器與頁首 ==================== */
+    .app-container {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .app-header {
+      background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
+      color: #ffffff;
+      padding: 18px 16px 16px;
+      border-bottom-left-radius: 20px;
+      border-bottom-right-radius: 20px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .app-title {
+      font-size: 19.5px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      line-height: 1.3;
+    }
+
+    .app-subtitle {
+      font-size: 12.5px;
+      color: #ccfbf1;
+      margin-top: 5px;
+      line-height: 1.45;
+    }
+
+    .btn-header-print {
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: background 0.2s;
+    }
+
+    .btn-header-print:active {
+      background: rgba(255, 255, 255, 0.32);
+    }
+
+    /* ==================== 主內容與安全橫幅 ==================== */
+    .main-content {
+      padding: 14px 12px 20px;
+    }
+
+    .safety-banner {
+      background: linear-gradient(180deg, #fffbeb 0%, #fef2f2 100%);
+      border: 1.5px solid #fca5a5;
+      border-left: 5px solid #dc2626;
+      border-radius: var(--radius-lg);
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .safety-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #b91c1c;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .safety-list {
+      list-style: none;
+      font-size: 13.5px;
+      color: #334155;
+    }
+
+    .safety-list li {
+      margin-bottom: 5px;
+      padding-left: 14px;
+      position: relative;
+    }
+
+    .safety-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .safety-list li::before {
+      content: "•";
+      color: #dc2626;
+      font-weight: 900;
+      position: absolute;
+      left: 0;
+    }
+
+    .prn-inline-highlight {
+      color: var(--purple-dark);
+      font-weight: 800;
+    }
+
+    /* ==================== 控制列與切換開關 ==================== */
+    .control-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 12px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .phase-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: var(--radius-md);
+      margin-bottom: 10px;
+    }
+
+    .phase-btn {
+      padding: 9px 6px;
+      border-radius: 9px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-sub);
+      text-align: center;
+      transition: all 0.2s;
+    }
+
+    .phase-btn small {
+      display: block;
+      font-size: 11px;
+      font-weight: 500;
+      margin-top: 2px;
+      opacity: 0.9;
+    }
+
+    .phase-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(15, 118, 110, 0.26);
+    }
+
+    .progress-bar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .overall-progress {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-sub);
+    }
+
+    .overall-progress strong {
+      color: var(--primary);
+      font-size: 14.5px;
+    }
+
+    .btn-reset {
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 12.5px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text-main);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .btn-reset:active {
+      background: #e2e8f0;
+    }
+
+    /* 快速跳轉膠囊按鈕列 */
+    .jump-bar {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .jump-pill {
+      flex-shrink: 0;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      padding: 7px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      box-shadow: var(--shadow-sm);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .jump-pill:active {
+      background: var(--primary-soft);
+    }
+
+    .jump-pill.prn-pill {
+      background: var(--purple-bg);
+      border-color: var(--purple-border);
+      color: var(--purple-dark);
+    }
+
+    /* ==================== 時段卡片與藥品列 ==================== */
+    .meal-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      margin-bottom: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .meal-card-header {
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border);
+      padding: 12px 14px;
+    }
+
+    .meal-header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .meal-card-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .meal-count-sub {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-left: 2px;
+    }
+
+    .meal-progress {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      background: var(--primary-soft);
+      padding: 3px 10px;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+
+    .meal-progress.done {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .meal-reminder {
+      font-size: 12.5px;
+      color: #b45309;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 8px;
+      padding: 5px 9px;
+      margin-top: 8px;
+      font-weight: 600;
+    }
+
+    .med-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      border-bottom: 1px solid #f1f5f9;
+      transition: background 0.15s;
+    }
+
+    .med-item:last-child {
+      border-bottom: none;
+    }
+
+    .med-item.is-checked {
+      background: #f0fdfa;
+    }
+
+    .med-item.is-checked .med-name {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .check-label {
+      display: flex;
+      align-items: center;
+      padding: 8px 2px 8px 0;
+      cursor: pointer;
+    }
+
+    .check-input {
+      width: 24px;
+      height: 24px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .pill-svg-wrap {
+      flex-shrink: 0;
+      width: 58px;
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .med-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .med-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .bag-badge {
+      background: #1e293b;
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .bag-badge.prn-bag {
+      background: var(--purple-dark);
+    }
+
+    .dose-badge {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      background: var(--primary-soft);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .dose-badge.half {
+      background: #fee2e2;
+      color: #b91c1c;
+      border: 1px solid #fca5a5;
+      font-size: 13.5px;
+    }
+
+    .med-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-top: 4px;
+      line-height: 1.35;
+    }
+
+    .med-purpose {
+      font-size: 13px;
+      color: var(--text-sub);
+      margin-top: 2px;
+    }
+
+    /* 睡前空狀態卡片 */
+    .empty-slot-box {
+      margin: 14px;
+      padding: 16px 14px;
+      border: 2px dashed #cbd5e1;
+      border-radius: var(--radius-md);
+      background: #f8fafc;
+      text-align: center;
+    }
+
+    .empty-slot-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--green-text);
+      margin-bottom: 6px;
+    }
+
+    .empty-slot-desc {
+      font-size: 13px;
+      color: var(--text-sub);
+      line-height: 1.5;
+    }
+
+    /* ==================== 獨立區塊：有需要才吃專區 (PRN) ==================== */
+    .prn-section {
+      background: linear-gradient(180deg, #faf5ff 0%, #f5f3ff 100%);
+      border: 2px solid var(--purple-border);
+      border-radius: var(--radius-lg);
+      margin-top: 18px;
+      margin-bottom: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .prn-header {
+      background: #ede9fe;
+      border-bottom: 1px solid var(--purple-border);
+      padding: 13px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .prn-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--purple-dark);
+    }
+
+    .prn-subtitle-badge {
+      background: var(--purple-dark);
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 99px;
+    }
+
+    .prn-card {
+      background: #ffffff;
+      margin: 12px;
+      padding: 13px;
+      border-radius: var(--radius-md);
+      border: 1px solid #ddd6fe;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .prn-card-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+    }
+
+    .prn-rules {
+      margin-top: 10px;
+      background: #faf5ff;
+      border-radius: var(--radius-sm);
+      padding: 9px 11px;
+      font-size: 13px;
+      color: #3b0764;
+    }
+
+    .prn-rules p {
+      margin-bottom: 4px;
+    }
+
+    .prn-rules p:last-child {
+      margin-bottom: 0;
+    }
+
+    .prn-safety-note {
+      margin: 0 12px 12px;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 12.5px;
+      color: #991b1b;
+      line-height: 1.5;
+    }
+
+    /* 標籤樣式 */
+    .tags-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 6px;
+    }
+
+    .tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 99px;
+      border: 1px solid transparent;
+    }
+
+    .tag-red { background: var(--danger-bg); color: var(--danger-text); border-color: var(--danger-border); }
+    .tag-amber { background: var(--warn-bg); color: var(--warn-text); border-color: var(--warn-border); }
+    .tag-blue { background: var(--info-bg); color: var(--info-text); border-color: var(--info-border); }
+    .tag-purple { background: var(--purple-bg); color: var(--purple-text); border-color: var(--purple-border); }
+    .tag-purple-solid { background: var(--purple-dark); color: #ffffff; border-color: var(--purple-dark); }
+    .tag-teal { background: var(--primary-soft); color: var(--primary-dark); border-color: #99f6e4; }
+    .tag-gray { background: #f1f5f9; color: #334155; border-color: #e2e8f0; }
+
+    .ng-note {
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      color: #0369a1;
+      border-radius: var(--radius-md);
+      padding: 11px 13px;
+      font-size: 13px;
+    }
+
+    /* ==================== 分頁二：11 袋藥物總覽 ==================== */
+    .filter-bar {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .filter-btn {
+      flex-shrink: 0;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-sub);
+      padding: 8px 13px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .overview-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .overview-card.is-prn-card {
+      border: 1.5px solid var(--purple-border);
+      background: linear-gradient(180deg, #ffffff 0%, #faf5ff 100%);
+    }
+
+    .overview-head {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      margin-bottom: 10px;
+    }
+
+    .overview-ingredient {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .overview-details {
+      background: #f8fafc;
+      border: 1px solid #f1f5f9;
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      font-size: 13.5px;
+      color: #334155;
+    }
+
+    .overview-details p {
+      margin-bottom: 5px;
+    }
+
+    .overview-details p:last-child {
+      margin-bottom: 0;
+    }
+
+    .overview-tip {
+      margin-top: 9px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border-radius: var(--radius-sm);
+      padding: 8px 11px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    /* ==================== 分頁三：心跳血壓須知 ==================== */
+    .guide-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 15px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .guide-card.highlight {
+      border: 1.5px solid #fca5a5;
+    }
+
+    .guide-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .guide-desc {
+      font-size: 13.5px;
+      color: var(--text-sub);
+      margin-bottom: 10px;
+    }
+
+    .compare-box {
+      border-radius: var(--radius-md);
+      padding: 11px 12px;
+      margin-bottom: 8px;
+      font-size: 13.5px;
+      border: 1px solid transparent;
+    }
+
+    .compare-box strong {
+      display: block;
+      margin-bottom: 3px;
+      font-size: 14px;
+    }
+
+    .compare-red { background: var(--danger-bg); border-color: var(--danger-border); color: #7f1d1d; }
+    .compare-blue { background: var(--info-bg); border-color: var(--info-border); color: #1e3a8a; }
+    .compare-sky { background: #f0f9ff; border-color: #bae6fd; color: #0c4a6e; }
+    .compare-amber { background: var(--warn-bg); border-color: var(--warn-border); color: #78350f; }
+    .compare-purple { background: var(--purple-bg); border-color: var(--purple-border); color: #4c1d95; }
+
+    .guide-ul {
+      padding-left: 18px;
+      font-size: 13.5px;
+      color: #334155;
+    }
+
+    .guide-ul li {
+      margin-bottom: 6px;
+    }
+
+    .template-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: var(--radius-md);
+      padding: 12px;
+      font-size: 13.5px;
+      color: var(--text-main);
+      white-space: pre-line;
+      margin-bottom: 10px;
+      line-height: 1.6;
+    }
+
+    .btn-copy {
+      width: 100%;
+      background: #0f766e;
+      color: #ffffff;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      font-size: 15px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 2px 6px rgba(15, 118, 110, 0.25);
+    }
+
+    .btn-copy:active {
+      background: #115e59;
+    }
+
+    /* ==================== 底部固定導覽列 ==================== */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.97);
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.06);
+      z-index: 100;
+    }
+
+    .bottom-nav-inner {
+      max-width: 640px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .nav-btn {
+      padding: 9px 4px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .nav-btn .nav-icon {
+      font-size: 20px;
+      line-height: 1.2;
+    }
+
+    .nav-btn.active {
+      color: var(--primary);
+      background: #f0fdfa;
+    }
+
+    /* ==================== 輕提示 Toast ==================== */
+    .toast {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+      z-index: 200;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ==================== 列印專用版面 ==================== */
+    #print-view {
+      display: none;
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        padding: 0 !important;
+        font-size: 10pt;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      #print-view {
+        display: block !important;
+      }
+
+      @page {
+        size: A4 portrait;
+        margin: 1cm;
+      }
+
+      .print-header {
+        border-bottom: 2px solid #000;
+        padding-bottom: 6px;
+        margin-bottom: 8px;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+      }
+
+      .print-header h1 {
+        font-size: 15pt;
+        margin-bottom: 2px;
+      }
+
+      .print-banner {
+        border: 1.5px solid #000;
+        background: #f3f4f6;
+        padding: 6px 8px;
+        margin-bottom: 10px;
+        font-size: 9pt;
+      }
+
+      .print-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 9pt;
+        margin-bottom: 10px;
+      }
+
+      .print-table th,
+      .print-table td {
+        border: 1px solid #000;
+        padding: 5px 6px;
+        vertical-align: top;
+      }
+
+      .print-table th {
+        background: #e5e7eb;
+        text-align: left;
+      }
+
+      .print-med-row {
+        padding: 2.5px 0;
+        border-bottom: 1px dotted #9ca3af;
+      }
+
+      .print-med-row:last-child {
+        border-bottom: none;
+      }
+
+      .print-prn-box {
+        border: 2px solid #000;
+        padding: 8px 10px;
+        font-size: 9pt;
+      }
+
+      .print-prn-title {
+        font-size: 11pt;
+        font-weight: 700;
+        margin-bottom: 5px;
+        border-bottom: 1px solid #000;
+        padding-bottom: 3px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== 螢幕互動主介面 ==================== -->
+  <div class="app-container no-print">
+
+    <!-- 頁首 -->
+    <header class="app-header">
+      <div class="header-top">
+        <div>
+          <h1 class="app-title">居家照護用藥與配藥指南</h1>
+          <p class="app-subtitle">共 11 袋・已更新備用藥調整（間皮瘤末期氣切・呼吸器使用中）</p>
+        </div>
+        <button type="button" class="btn-header-print" onclick="window.print()">
+          🖨️ 列印
+        </button>
+      </div>
+    </header>
+
+    <main class="main-content">
+
+      <!-- 頂部固定安全提醒橫幅 -->
+      <div class="safety-banner">
+        <div class="safety-title">⚠️ 配藥與給藥前安全提醒</div>
+        <ul class="safety-list">
+          <li><strong>給藥前先量「血壓」與「心跳」</strong>（含降心跳藥第 7、9 袋與升壓藥第 4 袋）。</li>
+          <li><span class="prn-inline-highlight">第 2 袋（贊安諾）與第 8 袋（服安痛）已改為【有需要才吃】</span>，請勿放入日常藥盒。</li>
+        </ul>
+      </div>
+
+      <!-- ==================== 分頁 1：💊 四格藥盒配藥 ==================== -->
+      <section id="tab-pillbox">
+        <div class="control-panel">
+          <div class="phase-toggle">
+            <button type="button" id="btn-phase-1" class="phase-btn active" onclick="setPhase(true)">
+              第 1～7 天
+              <small>含第 3 袋抗生素</small>
+            </button>
+            <button type="button" id="btn-phase-2" class="phase-btn" onclick="setPhase(false)">
+              第 8 天起
+              <small>抗生素已吃完</small>
+            </button>
+          </div>
+          <div class="progress-bar-row">
+            <div id="overall-progress" class="overall-progress">今日日常配藥進度：<strong>0 / 20</strong></div>
+            <button type="button" class="btn-reset" onclick="resetAllChecks()">
+              🔄 重置今日勾選
+            </button>
+          </div>
+        </div>
+
+        <!-- 快速跳轉膠囊按鈕 -->
+        <div id="jump-bar" class="jump-bar"></div>
+
+        <!-- 四張日常時段卡片 -->
+        <div id="pillbox-cards"></div>
+
+        <!-- 獨立醒目區塊：有需要才吃專區 (PRN) -->
+        <div id="prn-zone" class="prn-section"></div>
+
+        <!-- 鼻胃管備註 -->
+        <div class="ng-note">
+          💡 <strong>鼻胃管管灌提醒：</strong>若使用鼻胃管需磨粉管灌，膜衣錠味道較苦且易殘留管壁，磨粉溶解灌入後，請務必以溫開水充分沖洗管路。
+        </div>
+      </section>
+
+      <!-- ==================== 分頁 2：📋 11 袋藥物總覽 ==================== -->
+      <section id="tab-overview" class="hidden">
+        <div id="overview-filters" class="filter-bar"></div>
+        <div id="overview-list"></div>
+      </section>
+
+      <!-- ==================== 分頁 3：❤️ 心跳血壓須知 ==================== -->
+      <section id="tab-guide" class="hidden">
+
+        <!-- 1. 長期心跳 110–120 的用藥搭配解析 -->
+        <div class="guide-card highlight">
+          <h2 class="guide-title">❤️ 長期心跳 110–120 的用藥搭配解析</h2>
+          <p class="guide-desc">
+            患者長期心跳偏快（110–120），醫師同時開立降心跳藥與升血壓藥，主要是為了「<strong>把過快的心跳壓下來，又怕血壓掉太低</strong>」：
+          </p>
+
+          <div class="compare-box compare-red">
+            <strong>💓 降心跳 ＋ 降血壓</strong>
+            第 7 袋（合必爽）＋ 第 9 袋（Labtal）：兩者皆能減緩過快心跳，併用效果會疊加，給藥前務必量血壓與脈搏。
+          </div>
+
+          <div class="compare-box compare-blue">
+            <strong>⬆️ 撐住血壓（升血壓藥）</strong>
+            第 4 袋（Midorine）：協助維持血壓，避免壓低心跳的同時讓血壓掉太低。
+          </div>
+
+          <div class="compare-box compare-sky">
+            <strong>💧 利尿排水 ＋ 降血壓</strong>
+            第 11 袋（Furide）＋ 第 10 袋（Acetazolamide 半顆）：協助排水消水腫與調節呼吸器酸鹼平衡，第 11 袋同時具有降壓作用，請留意尿量與血壓。
+          </div>
+
+          <div class="compare-box compare-amber" style="margin-bottom: 0;">
+            <strong>🩺 提醒：疼痛、感染、痰多也會讓心跳變快</strong>
+            按時吃完 7 天抗生素（第 3 袋）、規律化痰抽痰（第 6 袋），以及在患者感到疼痛時及時給予備用止痛藥（第 8 袋），都有助於讓心跳慢慢平穩。
+          </div>
+        </div>
+
+        <!-- 2. 備用藥與不可自行停藥清單 -->
+        <div class="guide-card">
+          <h2 class="guide-title">📌 備用藥調整與「不可自行停藥」清單</h2>
+
+          <div class="compare-box compare-purple">
+            <strong>🟣 備用藥（第 2 袋贊安諾、第 8 袋服安痛）觀察重點</strong>
+            改為「有需要才吃」可避免長期固定服用造成過度嗜睡或神智恍惚。但請多觀察患者表情與呼吸，<strong>若出現疼痛不適仍應及時給予第 8 袋止痛藥</strong>，讓患者保持舒適。
+          </div>
+
+          <div class="compare-box compare-red" style="margin-bottom: 0;">
+            <strong>🛑 絕對不可自行停藥</strong>
+            <ul class="guide-ul">
+              <li><strong>第 3 袋 撲菌特錠（抗生素）</strong>：必須按時吃滿 7 天完整療程，避免感染復發或產生抗藥性。</li>
+              <li><strong>第 10 袋 Acetazolamide（半顆）</strong>：關乎呼吸器患者體內二氧化碳與酸鹼平衡，請每天早上規律服用 0.5 粒。</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 3. LINE 詢問範本 -->
+        <div class="guide-card">
+          <h2 class="guide-title">📋 LINE 詢問醫師／居家護理師範本</h2>
+          <p class="guide-desc">點擊下方按鈕即可一鍵複製，直接貼到 LINE 詢問確認：</p>
+          <div id="line-template" class="template-box">醫師／護理師您好，我們已將第 2 袋（贊安諾）與第 8 袋（服安痛）改為有需要才吃（移出日常藥盒）。因為家人長期心跳約 110–120，想跟您確認以下 4 個用藥標準：
+1. 收縮壓低於多少時，應暫停第 7 袋（合必爽）、第 9 袋（Labtal）或第 11 袋（Furide）？
+2. 收縮壓高於多少時，應暫停第 4 袋升壓藥（Midorine）？
+3. 心跳低於多少（例如 60 下）時，應暫停第 7 袋（合必爽）與第 9 袋（Labtal）？
+4. 第 2 袋與第 8 袋目前採有需要才吃，是否有特別需要注意的間隔或劑量提醒？
+謝謝您的協助！</div>
+          <button type="button" class="btn-copy" onclick="copyLineTemplate()">
+            📋 一鍵複製 LINE 詢問範本
+          </button>
+        </div>
+
+      </section>
+    </main>
+  </div>
+
+  <!-- ==================== 底部固定導覽列 ==================== -->
+  <nav class="bottom-nav no-print" aria-label="主要導覽">
+    <div class="bottom-nav-inner">
+      <button type="button" id="nav-pillbox" class="nav-btn active" onclick="switchTab('pillbox')">
+        <span class="nav-icon">💊</span>
+        <span>四格藥盒配藥</span>
+      </button>
+      <button type="button" id="nav-overview" class="nav-btn" onclick="switchTab('overview')">
+        <span class="nav-icon">📋</span>
+        <span>11 袋藥物總覽</span>
+      </button>
+      <button type="button" id="nav-guide" class="nav-btn" onclick="switchTab('guide')">
+        <span class="nav-icon">❤️</span>
+        <span>心跳血壓須知</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- 輕提示 Toast -->
+  <div id="toast" class="toast no-print"></div>
+
+  <!-- ==================== 列印專用版面 ==================== -->
+  <div id="print-view">
+    <div class="print-header">
+      <div>
+        <h1>居家照護用藥與四格藥盒配藥表（已更新備用藥調整）</h1>
+        <div style="font-size: 9pt;">間皮瘤末期氣切（呼吸器使用中）・調劑日 115/12/22・共 11 袋（陳啟健醫師處方）</div>
+      </div>
+      <div style="font-size: 9pt; text-align: right; font-weight: 700;">
+        給藥前務必量血壓與心跳
+      </div>
+    </div>
+
+    <div class="print-banner">
+      <strong>⚠️ 安全提醒：</strong>
+      (1) 第 7 袋（合必爽）與第 9 袋（Labtal）降心跳/降血壓；第 11 袋（Furide）利尿降壓；第 4 袋（Midorine）升血壓，給藥前請先量血壓與心跳。
+      (2) 第 3 袋抗生素僅吃前 7 天，請按時吃完。
+      (3) 第 10 袋每次僅吃 <strong>0.5 粒（半顆）</strong>。
+      (4) <strong>第 2 袋（贊安諾）與第 8 袋（服安痛）已改為有需要才吃，勿放入日常藥盒。</strong>
+    </div>
+
+    <table class="print-table">
+      <thead>
+        <tr>
+          <th style="width: 82px; text-align: center;">日常時段</th>
+          <th>應放入日常藥盒之藥品（袋號、藥名、顆數、用途與外觀核對）</th>
+        </tr>
+      </thead>
+      <tbody id="print-table-body"></tbody>
+    </table>
+
+    <div class="print-prn-box">
+      <div class="print-prn-title">🟣 有需要才吃專區（PRN・另放原藥袋備用，請勿放入日常藥盒）</div>
+      <div class="print-med-row">
+        <strong>第 2 袋 贊安諾 Xanax 0.5mg（管4）</strong>｜外觀：淡紅色橢圓錠，一字刻痕<br/>
+        • 何時吃：晚上睡不著、明顯焦慮或躁動不安時才吃。｜劑量上限：每次 1 粒（建議睡前使用，每日最多 1 粒）。
+      </div>
+      <div class="print-med-row">
+        <strong>第 8 袋 服安痛 Traceton（管4）</strong>｜外觀：黃色橢圓錠，YSP186 標記<br/>
+        • 何時吃：感覺身體疼痛、不適時才吃。｜劑量上限：每次 1 粒（兩次服藥需間隔至少 8 小時，每日最多 3 粒）。
+      </div>
+      <div style="margin-top: 4px; font-size: 8.5pt;">
+        ※ 兩顆皆為第 4 級管制藥，易引起嗜睡或神智恍惚；若同時需要服用，請密切留意患者意識狀態與呼吸狀況。
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 純 Vanilla JS 邏輯 ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* 11 袋完整藥品資料 */
+      var MEDS = [
+        {
+          id: 1,
+          bag: '第 1 袋',
+          name: '胃樂順 Fadin 20mg',
+          ingredient: 'Famotidine',
+          dosage: '早、晚飯後各 1 粒（28 天，共 56 粒）',
+          dose: '1 粒',
+          doseNum: 1,
+          isHalf: false,
+          only7Days: false,
+          isPRN: false,
+          meals: ['morning', 'evening'],
+          purposeShort: '胃藥（保護胃壁）',
+          indication: '保護胃壁、潰瘍、逆流性食道炎',
+          sideEffects: '偶有便秘、腹瀉',
+          appearance: '白色圓形膜衣錠',
+          tip: '早、晚飯後服用，保護胃部黏膜。',
+          tags: [{ text: '胃藥', cls: 'tag-gray' }],
+          cats: ['symptom']
+        },
+        {
+          id: 2,
+          bag: '第 2 袋',
+          name: '贊安諾 Xanax 0.5mg (管4)',
+          ingredient: 'Alprazolam',
+          dosage: '原醫囑：睡前 1 粒 → 現調整為：有需要才吃（每次 1 粒，每日最多 1 粒）',
+          dose: '1 粒',
+          doseNum: 1,
+          isHalf: false,
+          only7Days: false,
+          isPRN: true,
+          prnWhen: '晚上睡不著、明顯焦慮或躁動不安時才吃。',
+          prnLimit: '每次 1 粒（建議睡前使用，每日最多 1 粒）。',
+          meals: [],
+          purposeShort: '抗焦慮／助眠（備用）',
+          indication: '焦慮狀態、助眠',
+          sideEffects: '腳步不穩、頭暈、昏昏欲睡（禁忌：勿飲酒）',
+          appearance: '淡紅色橢圓形錠劑，一字刻痕',
+          tip: '已移出日常藥盒，請留在原藥袋備用；與第 8 袋併用會加重嗜睡。',
+          tags: [{ text: '🟣 改為有需要才吃（移出日常藥盒）', cls: 'tag-purple-solid' }, { text: '管4', cls: 'tag-purple' }],
+          cats: ['prn']
+        },
+        {
+          id: 3,
+          bag: '第 3 袋',
+          name: '撲菌特錠 Baktar 400mg',
+          ingredient: 'Sulfamethoxazole + Trimethoprim',
+          dosage: '每 12 小時 1 粒（早、晚），僅前 7 天（共 14 粒）',
+          dose: '1 粒',
+          doseNum: 1,
+          isHalf: false,
+          only7Days: true,
+          isPRN: false,
+          meals: ['morning', 'evening'],
+          purposeShort: '抗生素（僅前 7 天）',
+          indication: '抗生素（治療細菌感染）',
+          sideEffects: '光敏感、腹瀉、頭暈、食慾缺乏',
+          appearance: '白色圓扁錠，一字刻痕，SHIONOGI / 780',
+          tip: '不可自行停藥！務必按時吃完 7 天療程，控制感染也有助心跳平穩。',
+          tags: [{ text: '🦠 僅前7天', cls: 'tag-blue' }, { text: '抗生素', cls: 'tag-red' }],
+          cats: ['symptom']
+        },
+        {
+          id: 4,
+          bag: '第 4 袋',
+          name: 'Midorine 2.5mg',
+          ingredient: 'Midodrine HCl',
+          dosage: '每 12 小時 1 粒（早、晚，28 天，共 56 粒）',
+          dose: '1 粒',
+          doseNum: 1,
+          isHalf: false,
+          only7Days: false,
+          isPRN: false,
+          meals: ['morning', 'evening'],
+          purposeShort: '升血壓藥（給藥前量血壓）',
+          indication: '低血壓、尿失禁（升血壓藥）',
+          sideEffects: '高血壓、排尿困難、頻尿',
+          appearance: '白色圓扁錠，一字刻痕，PL,T03',
+          tip: '協助撐住血壓，避免降心跳藥讓血壓掉太低；請確認收縮壓高於多少需暫停。',
+          tags: [{ text: '⬆️ 升血壓', cls: 'tag-blue' }],
+          cats: ['bp']
+        },
+        {
+          id: 5,
+          bag: '第 5 袋',
+          name: 'Niulackmin 300mg',
+          ingredient: 'Lactobacilli',
+          dosage: '每 8 小時 1 粒（早、中、晚，28 天，共 84 粒）',
+          dose: '1 粒',
+          doseNum: 1,
+          isHalf: false,
+          only7Days: false,
+          isPRN: false,
+          meals: ['morning', 'noon', 'evening'],
+          purposeShort: '益生菌（健胃整腸）',
+          indication: '乳酸菌，健胃整腸',
+          sideEffects: '偶有輕微腸胃不適、稀便',
+          appearance: '白色圓凸錠，J;136',
+          tip: '腸胃保養輔助，安全性高。',
+          tags: [{ text: '益生菌', cls: 'tag-teal' }],
+          cats: ['symptom']
+        },
+        {
+          id: 6,
+          bag: '第 6 袋',
+          name: '美舒咳 Musco 30mg',
+          ingredient: 'Ambroxol',
+          dosage: '每 8 小時 1 粒（早、中、晚，28 天，共 84 粒）',
+          dose: '1 粒',
+          doseNum: 1,
+          isHalf: false,
+          only7Days: false,
+          isPRN: false,
+          meals: ['morning', 'noon', 'evening'],
+          purposeShort: '化痰藥（幫助抽痰）',
+          indication: '祛痰，幫助稀釋痰液與氣切抽痰',
+          sideEffects: '偶有疲倦、口渴、便秘',
+          appearance: '白色圓扁錠，一字刻痕，S;STD,189',
+          tip: '有助氣切抽痰、減少喘促不適，建議規律服用。',
+          tags: [{ text: '化痰', cls: 'tag-teal' }],
+          cats: ['symptom']
+        },
+        {
+          id: 7,
+          bag: '第 7 袋',
+          name: '合必爽 Herbesser 30mg',
+          ingredient: 'Diltiazem',
+          dosage: '每 8 小時 1 粒（早、中、晚，28 天，共 84 粒）',
+          dose: '1 粒',
+          doseNum: 1,
+          isHalf: false,
+          only7Days: false,
+          isPRN: false,
+          meals: ['morning', 'noon', 'evening'],
+          purposeShort: '降心跳 / 降血壓',
+          indication: '狹心症、高血壓（臨床常用於降心跳、穩心律）',
+          sideEffects: '偶有皮膚紅疹、腸胃不適（禁忌：勿飲酒）',
+          appearance: '白色圓扁錠，TT;120',
+          tip: '與第 9 袋併用降心跳效果會疊加，給藥前務必量血壓與心跳。',
+          tags: [{ text: '💓 降心跳', cls: 'tag-red' }, { text: '⬇️ 降血壓', cls: 'tag-amber' }],
+          cats: ['bp']
+        },
+        {
+          id: 8,
+          bag: '第 8 袋',
+          name: '服安痛 Traceton (管4)',
+          ingredient: 'Tramadol HCl',
+          dosage: '原醫囑：每 8 小時 1 粒 → 現調整為：有需要才吃（間隔至少 8 小時，每日最多 3 粒）',
+          dose: '1 粒',
+          doseNum: 1,
+          isHalf: false,
+          only7Days: false,
+          isPRN: true,
+          prnWhen: '感覺身體疼痛、不適時才吃。',
+          prnLimit: '每次 1 粒（兩次服藥需間隔至少 8 小時，每日最多 3 粒）。',
+          meals: [],
+          purposeShort: '止痛藥（備用）',
+          indication: '止痛劑（緩解中度至重度疼痛）',
+          sideEffects: '頭暈、神智恍惚、發抖、噁心嘔吐（禁忌：肝腎功能不全請勿使用）',
+          appearance: '黃色橢圓形錠劑，YSP186',
+          tip: '已移出日常藥盒，請留在原藥袋備用；患者若有疼痛表現仍應及時給予。',
+          tags: [{ text: '🟣 改為有需要才吃（移出日常藥盒）', cls: 'tag-purple-solid' }, { text: '管4', cls: 'tag-purple' }],
+          cats: ['prn']
+        },
+        {
+          id: 9,
+          bag: '第 9 袋',
+          name: 'Labtal 200mg',
+          ingredient: 'Labetalol HCl',
+          dosage: '每 8 小時 1 粒（早、中、晚，28 天，共 84 粒）',
+          dose: '1 粒',
+          doseNum: 1,
+          isHalf: false,
+          only7Days: false,
+          isPRN: false,
+          meals: ['morning', 'noon', 'evening'],
+          purposeShort: '降心跳 / 降血壓',
+          indication: '高血壓（同時具明顯降心跳作用）',
+          sideEffects: '偶有手腳冰冷、心跳變慢',
+          appearance: '橙色圓形錠劑',
+          tip: '與第 7 袋併用降心跳效果會疊加，給藥前務必量血壓與心跳。',
+          tags: [{ text: '💓 降心跳', cls: 'tag-red' }, { text: '⬇️ 降血壓', cls: 'tag-amber' }],
+          cats: ['bp']
+        },
+        {
+          id: 10,
+          bag: '第 10 袋',
+          name: 'Acetazolamide 250mg',
+          ingredient: 'Acetazolamide',
+          dosage: '每日一次 0.5 粒（半顆，建議早上，28 天，共 14 粒）',
+          dose: '0.5 粒（半顆）',
+          doseNum: 0.5,
+          isHalf: true,
+          only7Days: false,
+          isPRN: false,
+          meals: ['morning'],
+          purposeShort: '利尿 / 調節酸鹼（需切半）',
+          indication: '水腫輔助治療（呼吸器患者常用於調節酸鹼平衡）',
+          sideEffects: '偶有解尿困難或疼痛、下背疼痛',
+          appearance: '白色圓扁錠，一字刻痕，雙人標記（每次半顆）',
+          tip: '不可自行停藥！關乎呼吸器患者體內二氧化碳與酸鹼平衡。',
+          tags: [{ text: '✂️ 切半吃半顆', cls: 'tag-red' }, { text: '💧 利尿/調酸鹼', cls: 'tag-blue' }],
+          cats: ['diuretic']
+        },
+        {
+          id: 11,
+          bag: '第 11 袋',
+          name: 'Furide 40mg',
+          ingredient: 'Furosemide',
+          dosage: '每日一次 1 粒（建議早上，28 天，共 28 粒）',
+          dose: '1 粒',
+          doseNum: 1,
+          isHalf: false,
+          only7Days: false,
+          isPRN: false,
+          meals: ['morning'],
+          purposeShort: '利尿 / 降血壓',
+          indication: '利尿、高血壓、排水消水腫',
+          sideEffects: '嘔吐、頭痛、視力模糊、耳鳴',
+          appearance: '白色圓形錠劑，刻痕 STD 282',
+          tip: '建議早餐後吃避免夜間頻尿；與第 10 袋併用排水較快，請留意尿量與血壓。',
+          tags: [{ text: '💧 利尿', cls: 'tag-blue' }, { text: '⬇️ 降血壓', cls: 'tag-amber' }],
+          cats: ['diuretic']
+        }
+      ];
+
+      var MEALS = [
+        { key: 'morning', label: '早餐後', icon: '☀️', reminder: '給藥前先量血壓與心跳；第 10 袋請切半吃半顆。' },
+        { key: 'noon', label: '午餐後', icon: '🌤️', reminder: '給藥前建議確認血壓與心跳。' },
+        { key: 'evening', label: '晚餐後', icon: '🌆', reminder: '給藥前先量血壓與心跳。' },
+        { key: 'bedtime', label: '睡前', icon: '🌙', reminder: '' }
+      ];
+
+      var FILTERS = [
+        { key: 'all', label: '全部 (11)' },
+        { key: 'prn', label: '🟣 有需要才吃 (2)' },
+        { key: 'bp', label: '💓 心跳/血壓 (3)' },
+        { key: 'diuretic', label: '💧 利尿排水 (2)' },
+        { key: 'symptom', label: '💊 抗生素/症狀 (4)' }
+      ];
+
+      var STORAGE_KEY = 'home_care_meds_prn_v3';
+      var isFirst7Days = true;
+      var activeFilter = 'all';
+      var checkedMap = {};
+
+      function loadChecks() {
+        try {
+          var saved = localStorage.getItem(STORAGE_KEY);
+          if (saved) checkedMap = JSON.parse(saved) || {};
+        } catch (e) {
+          checkedMap = {};
+        }
+      }
+
+      function saveChecks() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(checkedMap));
+        } catch (e) {}
+      }
+
+      /* 繪製 11 袋藥丸專屬 SVG */
+      function getPillSVG(id) {
+        switch (id) {
+          case 1:
+            return '<svg viewBox="0 0 64 64" width="56" height="56" aria-label="白色圓形膜衣錠">' +
+              '<defs><radialGradient id="g1" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#e2e8f0"/></radialGradient></defs>' +
+              '<circle cx="32" cy="32" r="21" fill="url(#g1)" stroke="#94a3b8" stroke-width="1.8"/>' +
+              '<text x="32" y="35" text-anchor="middle" font-size="8.5" font-weight="700" fill="#64748b">膜衣錠</text>' +
+              '</svg>';
+          case 2:
+            return '<svg viewBox="0 0 64 64" width="56" height="56" aria-label="淡紅色橢圓錠 一字刻痕">' +
+              '<defs><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffe4e6"/><stop offset="100%" stop-color="#fda4af"/></linearGradient></defs>' +
+              '<rect x="5" y="18" width="54" height="28" rx="14" fill="url(#g2)" stroke="#e11d48" stroke-opacity="0.5" stroke-width="1.6"/>' +
+              '<line x1="32" y1="19" x2="32" y2="45" stroke="#be123c" stroke-opacity="0.55" stroke-width="1.8"/>' +
+              '</svg>';
+          case 3:
+            return '<svg viewBox="0 0 64 64" width="56" height="56" aria-label="白色圓扁錠 SHIONOGI 780">' +
+              '<circle cx="32" cy="32" r="25" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>' +
+              '<line x1="8" y1="32" x2="56" y2="32" stroke="#94a3b8" stroke-width="1.5"/>' +
+              '<text x="32" y="25" text-anchor="middle" font-size="7.2" font-weight="700" fill="#475569">SHIONOGI</text>' +
+              '<text x="32" y="44" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">780</text>' +
+              '</svg>';
+          case 4:
+            return '<svg viewBox="0 0 64 64" width="56" height="56" aria-label="白色圓扁錠 PL T03">' +
+              '<circle cx="32" cy="32" r="24" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>' +
+              '<line x1="9" y1="32" x2="55" y2="32" stroke="#94a3b8" stroke-width="1.5"/>' +
+              '<text x="32" y="25" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">PL,</text>' +
+              '<text x="32" y="44" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">T03</text>' +
+              '</svg>';
+          case 5:
+            return '<svg viewBox="0 0 64 64" width="56" height="56" aria-label="白色圓凸錠 J 136">' +
+              '<defs><radialGradient id="g5" cx="35%" cy="30%" r="68%"><stop offset="0%" stop-color="#ffffff"/><stop offset="70%" stop-color="#f1f5f9"/><stop offset="100%" stop-color="#cbd5e1"/></radialGradient></defs>' +
+              '<circle cx="32" cy="32" r="24" fill="url(#g5)" stroke="#94a3b8" stroke-width="1.6"/>' +
+              '<text x="32" y="28" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">J;</text>' +
+              '<text x="32" y="42" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">136</text>' +
+              '</svg>';
+          case 6:
+            return '<svg viewBox="0 0 64 64" width="56" height="56" aria-label="白色圓扁錠 S STD 189">' +
+              '<circle cx="32" cy="32" r="25" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>' +
+              '<line x1="8" y1="32" x2="56" y2="32" stroke="#94a3b8" stroke-width="1.5"/>' +
+              '<text x="32" y="25" text-anchor="middle" font-size="8.2" font-weight="700" fill="#475569">S; STD</text>' +
+              '<text x="32" y="44" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">189</text>' +
+              '</svg>';
+          case 7:
+            return '<svg viewBox="0 0 64 64" width="56" height="56" aria-label="白色圓扁錠 TT 120">' +
+              '<circle cx="32" cy="32" r="24" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>' +
+              '<text x="32" y="28" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">TT;</text>' +
+              '<text x="32" y="42" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">120</text>' +
+              '</svg>';
+          case 8:
+            return '<svg viewBox="0 0 64 64" width="56" height="56" aria-label="黃色橢圓錠 YSP186">' +
+              '<defs><linearGradient id="g8" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fef08a"/><stop offset="100%" stop-color="#facc15"/></linearGradient></defs>' +
+              '<rect x="5" y="18" width="54" height="28" rx="14" fill="url(#g8)" stroke="#ca8a04" stroke-opacity="0.6" stroke-width="1.6"/>' +
+              '<text x="32" y="35.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#713f12">YSP186</text>' +
+              '</svg>';
+          case 9:
+            return '<svg viewBox="0 0 64 64" width="56" height="56" aria-label="橙色圓形錠">' +
+              '<defs><radialGradient id="g9" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#fdba74"/><stop offset="100%" stop-color="#ea580c"/></radialGradient></defs>' +
+              '<circle cx="32" cy="32" r="24" fill="url(#g9)" stroke="#c2410c" stroke-opacity="0.6" stroke-width="1.6"/>' +
+              '</svg>';
+          case 10:
+            return '<svg viewBox="0 0 64 64" width="56" height="56" aria-label="白色圓扁錠 雙人標記 每次半顆">' +
+              '<path d="M31 7 A24 24 0 0 0 31 55 Z" fill="#ecfdf5" stroke="#0f766e" stroke-width="2"/>' +
+              '<path d="M35 7 A24 24 0 0 1 35 55 Z" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1.5" stroke-dasharray="3 2"/>' +
+              '<line x1="33" y1="2" x2="33" y2="60" stroke="#dc2626" stroke-width="2" stroke-dasharray="3 2"/>' +
+              '<text x="19" y="34" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0f766e">雙人</text>' +
+              '<rect x="24" y="45" width="38" height="16" rx="4" fill="#dc2626"/>' +
+              '<text x="43" y="56" text-anchor="middle" font-size="8.5" font-weight="700" fill="#ffffff">吃半顆</text>' +
+              '</svg>';
+          case 11:
+            return '<svg viewBox="0 0 64 64" width="56" height="56" aria-label="白色圓形錠 STD 282">' +
+              '<circle cx="32" cy="32" r="24" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>' +
+              '<line x1="9" y1="32" x2="55" y2="32" stroke="#94a3b8" stroke-width="1.5"/>' +
+              '<text x="32" y="25" text-anchor="middle" font-size="9" font-weight="700" fill="#475569">STD</text>' +
+              '<text x="32" y="44" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">282</text>' +
+              '</svg>';
+          default:
+            return '';
+        }
+      }
+
+      function getMedsByMeal(mealKey) {
+        return MEDS.filter(function (m) {
+          if (m.isPRN) return false;
+          if (m.meals.indexOf(mealKey) === -1) return false;
+          if (m.only7Days && !isFirst7Days) return false;
+          return true;
+        });
+      }
+
+      /* 渲染分頁 1：四格藥盒配藥 + PRN 專區 */
+      function renderPillbox() {
+        document.getElementById('btn-phase-1').className = 'phase-btn' + (isFirst7Days ? ' active' : '');
+        document.getElementById('btn-phase-2').className = 'phase-btn' + (!isFirst7Days ? ' active' : '');
+
+        /* 計算總進度 */
+        var totalItems = 0;
+        var totalChecked = 0;
+        MEALS.forEach(function (meal) {
+          var list = getMedsByMeal(meal.key);
+          totalItems += list.length;
+          list.forEach(function (m) {
+            if (checkedMap[meal.key + '_' + m.id]) totalChecked++;
+          });
+        });
+        document.getElementById('overall-progress').innerHTML =
+          '今日日常配藥進度：<strong>' + totalChecked + ' / ' + totalItems + '</strong>';
+
+        /* 快速跳轉膠囊按鈕 */
+        var jumpHtml =
+          '<button type="button" class="jump-pill" onclick="scrollToId(\'meal-card-morning\')">☀️ 早餐後</button>' +
+          '<button type="button" class="jump-pill" onclick="scrollToId(\'meal-card-noon\')">🌤️ 午餐後</button>' +
+          '<button type="button" class="jump-pill" onclick="scrollToId(\'meal-card-evening\')">🌆 晚餐後</button>' +
+          '<button type="button" class="jump-pill" onclick="scrollToId(\'meal-card-bedtime\')">🌙 睡前(空)</button>' +
+          '<button type="button" class="jump-pill prn-pill" onclick="scrollToId(\'prn-zone\')">🟣 有需要才吃</button>';
+        document.getElementById('jump-bar').innerHTML = jumpHtml;
+
+        /* 四格日常藥盒卡片 */
+        var cardsHtml = '';
+        MEALS.forEach(function (meal) {
+          var list = getMedsByMeal(meal.key);
+
+          if (meal.key === 'bedtime') {
+            cardsHtml += '<div id="meal-card-bedtime" class="meal-card">' +
+              '<div class="meal-card-header">' +
+                '<div class="meal-header-top">' +
+                  '<div class="meal-card-title">' + meal.icon + ' ' + meal.label + ' <span class="meal-count-sub">（0 顆・不需配藥）</span></div>' +
+                  '<div class="meal-progress done">✓ 本時段空著</div>' +
+                '</div>' +
+              '</div>' +
+              '<div class="empty-slot-box">' +
+                '<div class="empty-slot-title">✅ 本時段無日常配藥（空著即可）</div>' +
+                '<div class="empty-slot-desc">原睡前服用的<strong>第 2 袋（贊安諾）</strong>已改為「有需要才吃」，請留在原藥袋中，勿放入日常藥盒。</div>' +
+              '</div>' +
+            '</div>';
+            return;
+          }
+
+          var pillSum = 0;
+          var doneCount = 0;
+          list.forEach(function (m) {
+            pillSum += m.doseNum;
+            if (checkedMap[meal.key + '_' + m.id]) doneCount++;
+          });
+          var isAllDone = doneCount === list.length && list.length > 0;
+
+          cardsHtml += '<div id="meal-card-' + meal.key + '" class="meal-card">' +
+            '<div class="meal-card-header">' +
+              '<div class="meal-header-top">' +
+                '<div class="meal-card-title">' + meal.icon + ' ' + meal.label +
+                  ' <span class="meal-count-sub">（' + list.length + ' 種・' + pillSum + ' 顆）</span>' +
+                '</div>' +
+                '<div class="meal-progress' + (isAllDone ? ' done' : '') + '">' +
+                  (isAllDone ? '✓ 已配齊 ' : '已核對 ') + doneCount + ' / ' + list.length +
+                '</div>' +
+              '</div>' +
+              (meal.reminder ? '<div class="meal-reminder">🩺 ' + meal.reminder + '</div>' : '') +
+            '</div>';
+
+          list.forEach(function (m) {
+            var ckKey = meal.key + '_' + m.id;
+            var isChecked = !!checkedMap[ckKey];
+            var tagsHtml = m.tags.map(function (t) {
+              return '<span class="tag ' + t.cls + '">' + t.text + '</span>';
+            }).join('');
+
+            cardsHtml += '<div class="med-item' + (isChecked ? ' is-checked' : '') + '">' +
+              '<label class="check-label">' +
+                '<input type="checkbox" class="check-input" ' + (isChecked ? 'checked ' : '') +
+                  'onchange="toggleMedCheck(\'' + ckKey + '\')" />' +
+              '</label>' +
+              '<div class="pill-svg-wrap">' + getPillSVG(m.id) + '</div>' +
+              '<div class="med-info">' +
+                '<div class="med-top-row">' +
+                  '<span class="bag-badge">' + m.bag + '</span>' +
+                  '<span class="dose-badge' + (m.isHalf ? ' half' : '') + '">每次 ' + m.dose + '</span>' +
+                '</div>' +
+                '<div class="med-name">' + m.name + '</div>' +
+                '<div class="med-purpose">' + m.purposeShort + '</div>' +
+                '<div class="tags-wrap">' + tagsHtml + '</div>' +
+              '</div>' +
+            '</div>';
+          });
+
+          cardsHtml += '</div>';
+        });
+        document.getElementById('pillbox-cards').innerHTML = cardsHtml;
+
+        /* 獨立區塊：有需要才吃專區 (PRN) */
+        var prnMeds = MEDS.filter(function (m) { return m.isPRN; });
+        var prnHtml = '<div class="prn-header">' +
+          '<div class="prn-title">🟣 有需要才吃專區（PRN）</div>' +
+          '<span class="prn-subtitle-badge">另放原藥袋備用・勿入日常藥盒</span>' +
+        '</div>';
+
+        prnMeds.forEach(function (m) {
+          prnHtml += '<div class="prn-card">' +
+            '<div class="prn-card-top">' +
+              '<div class="pill-svg-wrap">' + getPillSVG(m.id) + '</div>' +
+              '<div class="med-info">' +
+                '<div class="med-top-row">' +
+                  '<span class="bag-badge prn-bag">' + m.bag + '</span>' +
+                  '<span class="tag tag-purple">管4 備用藥</span>' +
+                '</div>' +
+                '<div class="med-name">' + m.name + '</div>' +
+                '<div class="med-purpose">外觀：' + m.appearance + '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="prn-rules">' +
+              '<p><strong>🕒 何時吃：</strong>' + m.prnWhen + '</p>' +
+              '<p><strong>💊 劑量上限：</strong>' + m.prnLimit + '</p>' +
+            '</div>' +
+          '</div>';
+        });
+
+        prnHtml += '<div class="prn-safety-note">' +
+          '<strong>⚠️ 備用藥安全提醒：</strong>這兩顆皆為第 4 級管制藥，容易引起嗜睡或神智恍惚；若同時需要服用，請密切留意患者意識狀態與呼吸狀況。' +
+        '</div>';
+
+        document.getElementById('prn-zone').innerHTML = prnHtml;
+      }
+
+      /* 渲染分頁 2：11 袋藥物總覽 */
+      function renderOverview() {
+        var filterHtml = FILTERS.map(function (f) {
+          return '<button type="button" class="filter-btn' + (activeFilter === f.key ? ' active' : '') +
+            '" onclick="setFilter(\'' + f.key + '\')">' + f.label + '</button>';
+        }).join('');
+        document.getElementById('overview-filters').innerHTML = filterHtml;
+
+        var filtered = MEDS.filter(function (m) {
+          if (activeFilter === 'all') return true;
+          return m.cats.indexOf(activeFilter) !== -1;
+        });
+
+        var listHtml = filtered.map(function (m) {
+          var tagsHtml = m.tags.map(function (t) {
+            return '<span class="tag ' + t.cls + '">' + t.text + '</span>';
+          }).join('');
+
+          return '<article class="overview-card' + (m.isPRN ? ' is-prn-card' : '') + '">' +
+            '<div class="overview-head">' +
+              '<div class="pill-svg-wrap">' + getPillSVG(m.id) + '</div>' +
+              '<div class="med-info">' +
+                '<div class="tags-wrap" style="margin-top:0; margin-bottom:4px;">' +
+                  '<span class="bag-badge' + (m.isPRN ? ' prn-bag' : '') + '">' + m.bag + '</span>' + tagsHtml +
+                '</div>' +
+                '<div class="med-name" style="margin-top:2px;">' + m.name + '</div>' +
+                '<div class="overview-ingredient">成份：' + m.ingredient + '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="overview-details">' +
+              '<p><strong>目前吃法：</strong>' + m.dosage + '</p>' +
+              '<p><strong>適應症：</strong>' + m.indication + '</p>' +
+              '<p><strong>常見副作用：</strong>' + m.sideEffects + '</p>' +
+              '<p><strong>外觀描述：</strong>' + m.appearance + '</p>' +
+            '</div>' +
+            '<div class="overview-tip">💡 <strong>照護小叮嚀：</strong>' + m.tip + '</div>' +
+          '</article>';
+        }).join('');
+
+        document.getElementById('overview-list').innerHTML = listHtml;
+      }
+
+      /* 渲染列印表格 */
+      function renderPrintTable() {
+        var html = '';
+        MEALS.forEach(function (meal) {
+          if (meal.key === 'bedtime') {
+            html += '<tr>' +
+              '<td style="text-align:center; font-weight:700; background:#f9fafb;">🌙<br/>睡前<br/><span style="font-weight:400; font-size:8pt;">(0 顆)</span></td>' +
+              '<td><strong>✅ 本時段無日常配藥（空著即可）</strong> — 原睡前第 2 袋（贊安諾）已移至下方「有需要才吃專區」。</td>' +
+            '</tr>';
+            return;
+          }
+
+          var list = MEDS.filter(function (m) { return !m.isPRN && m.meals.indexOf(meal.key) !== -1; });
+          var rows = list.map(function (m) {
+            var extra = m.only7Days ? ' 【🦠僅前7天】' : '';
+            var doseTxt = m.isHalf ? ' 【✂️吃半顆 0.5粒】' : ' (' + m.dose + ')';
+            return '<div class="print-med-row">' +
+              '<strong>' + m.bag + '</strong> ' + m.name + '<strong>' + doseTxt + extra + '</strong>' +
+              ' — ' + m.purposeShort + '｜外觀：' + m.appearance +
+            '</div>';
+          }).join('');
+
+          html += '<tr>' +
+            '<td style="text-align:center; font-weight:700; background:#f9fafb;">' +
+              meal.icon + '<br/>' + meal.label + '<br/><span style="font-weight:400; font-size:8pt;">(' + list.length + '種)</span>' +
+            '</td>' +
+            '<td>' + rows + '</td>' +
+          '</tr>';
+        });
+        document.getElementById('print-table-body').innerHTML = html;
+      }
+
+      /* 輕提示 */
+      var toastTimer = null;
+      function showToast(msg) {
+        var el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.classList.remove('show');
+        }, 2200);
+      }
+
+      /* 全域互動函式 */
+      window.switchTab = function (tabKey) {
+        ['pillbox', 'overview', 'guide'].forEach(function (k) {
+          var sec = document.getElementById('tab-' + k);
+          var nav = document.getElementById('nav-' + k);
+          if (k === tabKey) {
+            sec.classList.remove('hidden');
+            nav.classList.add('active');
+          } else {
+            sec.classList.add('hidden');
+            nav.classList.remove('active');
+          }
+        });
+        window.scrollTo(0, 0);
+      };
+
+      window.setPhase = function (first7) {
+        isFirst7Days = first7;
+        renderPillbox();
+      };
+
+      window.toggleMedCheck = function (key) {
+        checkedMap[key] = !checkedMap[key];
+        saveChecks();
+        renderPillbox();
+      };
+
+      window.resetAllChecks = function () {
+        checkedMap = {};
+        saveChecks();
+        renderPillbox();
+        showToast('已重置今日所有日常配藥勾選');
+      };
+
+      window.scrollToId = function (id) {
+        var el = document.getElementById(id);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      };
+
+      window.setFilter = function (filterKey) {
+        activeFilter = filterKey;
+        renderOverview();
+      };
+
+      window.copyLineTemplate = function () {
+        var text = document.getElementById('line-template').innerText;
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try {
+          var ok = document.execCommand('copy');
+          showToast(ok ? '已複製範本，可直接貼到 LINE！' : '請長按文字手動複製');
+        } catch (e) {
+          showToast('請長按文字手動複製');
+        }
+        document.body.removeChild(ta);
+      };
+
+      /* 初始化 */
+      loadChecks();
+      renderPillbox();
+      renderOverview();
+      renderPrintTable();
+    })();
+  </script>
+</body>
+</html>
